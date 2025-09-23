@@ -2,9 +2,9 @@
 <hr>
 <%messages.forEach((message, index) => {%>
 <div>
-  <h2><%= message.user %></h2>
-  <a href="/message/<%= index %>">Open Details</a>
-  <p><%= message.text %></p>
+  <h2><%= message.author %></h2>
+  <a href="/message/<%= index+1 %>">Open Details</a>
+  <p><%= message.message %></p>
   <small><%= message.added %></small>
   <hr />
 </div>
