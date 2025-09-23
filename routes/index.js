@@ -39,4 +39,12 @@ router.post('/new', function(req, res, next) {
   res.redirect('/');
 });
 
+router.get('/message/:index', function(req, res, next) {
+    const index = req.params.index;
+    const message = messages[index];
+    if (message) {
+        res.render('message', { message: message });
+    }
+});
+
 module.exports = router;
