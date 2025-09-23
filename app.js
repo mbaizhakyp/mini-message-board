@@ -1,38 +1,23 @@
 const express = require("express"); // required
+const path = require("path"); // required
 const app = express(); // required
-const Router = express.Router();
-const path = require('node:path'); // required
+const indexRouter = require("./routes/index"); // indexRouter
 
-// Sample messages array
-const messages = [
-  {
-    text: "Hi there!",
-    user: "Amando",
-    added: new Date(),
-  },
-  {
-    text: "Hello World!",
-    user: "Charles",
-    added: new Date(),
-  },
-];
+// Ejs setup
+app.set("views", path.join(__dirname, "views"));
+app.set("view engine", "ejs");
 
-app.set("view engine", "ejs"); // required
-app.set("views", path.join(__dirname, "views")); // required
-app.use(express.static(path.join(__dirname, "public")));
+// Parse form data
+app.use(express.urlencoded({ extended: true }));
 
-app.get("/", (req, res) => {
-  res.render("index", { title: "Mini Messageboard", messages: messages });
-});
+// Router for all incoming requests
+app.use("/", indexRouter);
 
-app.get("/new", (req, res) => {
-  res.render("new");
-});
-
-app.listen(3000, (err) => {
+// Start the server
+const PORT = 3000;
+app.listen(PORT, (err) => {
   if (err) {
-    return console.log("Something bad happened", err);
+    console.log(err);
   }
-
-  console.log("Server is listening on 3000");
+  console.log(`Server started on port ${PORT}`);
 });
