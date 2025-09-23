@@ -1,9 +1,9 @@
-  <body>
-    <%messages.forEach(message => {%>
-    <div>
-      <h2><%= message.user %></h2>
-      <p><%= message.text %></p>
-      <small><%= message.added %></small>
-    </div>
-    <%})%>
-  </body>
+<a href="/new">Add</a> 
+
+<%messages.forEach(message => {%>
+<div>
+  <h2><%= message.user %></h2>
+  <p><%= message.text %></p>
+  <small><%= message.added %></small>
+</div>
+<%})%>
