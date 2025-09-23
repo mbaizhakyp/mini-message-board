@@ -9,7 +9,6 @@
 <ul>
 <li>Backend: Node.js, Express.js</li>
 <li>Frontend: EJS (or your chosen templating engine)</li>
-<li>Styling: Basic CSS</li>
 </ul>
 
 
